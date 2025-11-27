@@ -2,16 +2,18 @@ module Main where
 
 import System.IO (readFile)
 
-import qualified TextProcessor ()
+import TextProcessor
 
 main :: IO ()
 main = do
   let filename = "funktsionalne_programuvannia.txt"
   text <- readFile filename
-  putStrln "Enter the length of words: "
 
-  let lengthStr = getLine
+  putStrLn "Enter the length of words: "
+  lengthStr <- getLine
   let lengthInt = read lengthStr :: Int
 
-  let normalizedText = TextProcessor.normalizeText text
-  
+  let normalizedText = normalizeText text
+
+  putStrLn "Normalized text:"
+  putStrLn normalizedText
